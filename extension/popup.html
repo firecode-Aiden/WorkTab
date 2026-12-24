@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>添加到 WorkTab</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header><img src="assets/icon48.png" alt="" width="32" height="32"><div><strong>WorkTab</strong><h1>保存当前标签页</h1></div></header>
+  <section class="favorite-actions" aria-label="收藏当前网页">
+    <button type="button" id="save-favorite" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg><span>收藏当前网页</span></button>
+    <p id="favorite-status" role="status"></p>
+  </section>
+  <form id="shortcut-form">
+    <div class="preview-row"><div id="icon-preview" aria-label="快捷方式图标">W</div><div><p id="icon-status" role="status">正在读取当前网页…</p><button type="button" id="grant-icon-host" hidden>允许访问图标服务器并重试</button></div></div>
+    <label class="field">名称<input id="page-title" name="name" required maxlength="60" autocomplete="off" disabled></label>
+    <label class="field">网址<input id="page-url" name="url" readonly title="当前网页的完整网址"></label>
+    <fieldset><legend>添加到分类</legend><div id="categories"></div></fieldset>
+    <p id="form-status" role="status" aria-live="polite"></p>
+    <button id="save-shortcut" class="primary" type="submit" disabled>添加到快捷方式</button>
+  </form>
+  <footer>
+    <button type="button" id="open-worktab">打开 WorkTab <span aria-hidden="true">↗</span></button>
+    <button type="button" id="open-favorites">我的收藏 <span aria-hidden="true">↗</span></button>
+  </footer>
+</body>
+</html>

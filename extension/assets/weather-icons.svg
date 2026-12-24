@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sun" viewBox="0 0 40 40"><g stroke="#ffb713" stroke-width="2.8" stroke-linecap="round"><path d="M20 3v3m0 28v3M3 20h3m28 0h3M8 8l2 2m20 20 2 2M8 32l2-2m20-20 2-2"/></g><circle cx="20" cy="20" r="10" fill="#ffb713"/></symbol>
+  <symbol id="partly" viewBox="0 0 40 40"><circle cx="27" cy="12" r="7" fill="#ffb713"/><path d="M27 2v2m10 8h-2M34 5l-1 1M20 5l1 1" stroke="#ffb713" stroke-width="2" stroke-linecap="round"/><path d="M10 32a8 8 0 0 1-1-16 10 10 0 0 1 19 3 6.5 6.5 0 1 1 2 13Z" fill="#3998fa"/></symbol>
+  <symbol id="cloud" viewBox="0 0 40 40"><path d="M10 30a8 8 0 0 1-1-16 10 10 0 0 1 19 3 6.5 6.5 0 1 1 2 13Z" fill="#83aec8"/></symbol>
+  <symbol id="rain" viewBox="0 0 40 40"><path d="M10 24a7 7 0 0 1-1-14 9 9 0 0 1 18 3 6 6 0 1 1 2 11Z" fill="#80abc6"/><path d="m12 29-2 5m10-5-2 5m10-5-2 5" stroke="#3998fa" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="snow" viewBox="0 0 40 40"><path d="M10 24a7 7 0 0 1-1-14 9 9 0 0 1 18 3 6 6 0 1 1 2 11Z" fill="#80abc6"/><g fill="#65bcdf"><circle cx="12" cy="32" r="2"/><circle cx="20" cy="29" r="2"/><circle cx="28" cy="33" r="2"/></g></symbol>
+  <symbol id="storm" viewBox="0 0 40 40"><path d="M10 24a7 7 0 0 1-1-14 9 9 0 0 1 18 3 6 6 0 1 1 2 11Z" fill="#7497b0"/><path d="m21 21-7 10h6l-2 7 9-12h-7Z" fill="#ffb713"/></symbol>
+  <symbol id="fog" viewBox="0 0 40 40"><path d="M10 24a7 7 0 0 1-1-14 9 9 0 0 1 18 3 6 6 0 1 1 2 11Z" fill="#a3bdcc"/><path d="M7 29h26M10 34h20" stroke="#a3bdcc" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="unknown" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#a3bdcc" stroke-width="2"/><path d="M16 15a4 4 0 1 1 6 4c-2 1-2 2-2 4" fill="none" stroke="#a3bdcc" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="28" r="1.5" fill="#a3bdcc"/></symbol>
+</svg>

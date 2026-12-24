@@ -1,0 +1,127 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { mkdir, mkdtemp, readdir } from "node:fs/promises";
+import path from "node:path";
+
+const root = path.resolve(import.meta.dirname, "..");
+await mkdir(path.join(root, "test-results"), { recursive: true });
+const cache = path.join(process.env.LOCALAPPDATA, "ms-playwright");
+const versions = (await readdir(cache)).filter(name => /^chromium-\d+$/.test(name)).sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
+const executablePath = process.env.CHROMIUM_PATH || path.join(cache, versions[0], "chrome-win64/chrome.exe");
+const extension = path.join(root, "extension");
+const context = await chromium.launchPersistentContext(await mkdtemp(path.join(root, "test-results/todos-profile-")), {
+  executablePath, headless: true, args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
+  viewport: { width: 1536, height: 1000 },
+});
+const errors = [];
+context.on('page', page => page.on('pageerror', error => errors.push(error.message)));
+try {
+  const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
+  const url = `chrome-extension://${new URL(worker.url()).hostname}/newtab.html`;
+  const page = await context.newPage();
+  await page.goto(url);
+  await page.waitForSelector('#shortcuts .shortcut');
+  await page.click('[data-action="todos"]');
+  assert.equal(await page.locator('#todo-dialog .todo-sidebar').count(), 1, '待办弹窗应使用双栏布局');
+  await page.getByRole('heading', { name: '日常计划', exact: true }).waitFor();
+  await page.screenshot({ path: path.join(root, 'test-results/todos-empty.png') });
+  const other = await context.newPage();
+  await other.goto(url);
+  await other.waitForSelector('#shortcuts .shortcut');
+  const dates = await page.evaluate(() => {
+    function date(offset) { const now = new Date(); now.setDate(now.getDate() + offset); return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`; }
+    return { today: date(0), yesterday: date(-1), tomorrow: date(1) };
+  });
+  async function add(text, date = '') {
+    await page.fill('#todo-input', text);
+    await page.fill('#todo-due', date);
+    await page.click('#todo-form [type="submit"]');
+    await page.locator('#todo-list').getByRole('button', { name: `编辑 ${text}`, exact: true }).waitFor();
+  }
+  await add('日常采购');
+  await other.getByText('1 件待办', { exact: true }).waitFor();
+  await page.click('[data-todo-view="work-plan"]');
+  await add('今天会议', dates.today);
+  await add('明天报告', dates.tomorrow);
+  await add('逾期文档', dates.yesterday);
+  await page.click('[data-todo-view="today"]');
+  assert.equal(await page.locator('#todo-list .todo-task-row').count(), 2);
+  assert.equal(await page.locator('#todo-count-today').textContent(), '2');
+  await page.click('[data-todo-view="planned"]');
+  assert.equal(await page.locator('#todo-list .todo-task-row').count(), 3);
+  await page.click('[data-todo-view="daily"]');
+  await page.fill('#todo-search', '报告');
+  await page.getByRole('heading', { name: '搜索结果', exact: true }).waitFor();
+  assert.equal(await page.locator('#todo-list .todo-task-row').count(), 1);
+  await page.fill('#todo-search', '');
+  await page.click('[data-todo-view="work-plan"]');
+  await page.getByRole('button', { name: '编辑 明天报告', exact: true }).click();
+  await page.fill('#todo-edit-form [name="text"]', '编辑后的报告');
+  await page.selectOption('#todo-edit-form [name="listId"]', 'daily');
+  await page.fill('#todo-edit-form [name="dueDate"]', dates.today);
+  await page.click('#todo-edit-form [type="submit"]');
+  await page.locator('#todo-edit-dialog').waitFor({ state: 'hidden' });
+  await page.getByLabel('完成 今天会议', { exact: true }).check();
+  await page.getByText('1 已完成', { exact: true }).waitFor();
+  await page.click('[data-todo-view="daily"]');
+  await page.getByLabel('完成 编辑后的报告', { exact: true }).check();
+  await page.getByText('1 已完成', { exact: true }).waitFor();
+  assert.equal(await page.getByRole('button', { name: '编辑 编辑后的报告', exact: true }).count(), 0);
+  await page.click('#todo-toggle-completed');
+  await page.getByLabel('完成 编辑后的报告', { exact: true }).waitFor();
+  await page.screenshot({ path: path.join(root, 'test-results/todos-desktop.png') });
+  await page.click('#todo-clear-completed');
+  await page.locator('#confirm-dialog[open]').waitFor();
+  await page.click('#confirm-button');
+  await page.getByText('0 已完成', { exact: true }).waitFor();
+  const afterClear = await worker.evaluate(async () => (await chrome.storage.local.get('document')).document);
+  assert.equal(afterClear.todos.find(item => item.text === '今天会议').done, true, '清理日常列表不会清理其他列表的完成项');
+  assert.equal(afterClear.todos.find(item => item.text === '今天会议').deleted, false);
+  await page.click('#todo-add-list');
+  await page.fill('#todo-list-form [name="name"]', '学习计划');
+  await page.click('#todo-list-form [type="submit"]');
+  await page.getByRole('heading', { name: '学习计划', exact: true }).waitFor();
+  await add('学习任务');
+  await page.getByRole('button', { name: '管理列表 学习计划', exact: true }).click();
+  await page.fill('#todo-list-form [name="name"]', '阅读计划');
+  await page.click('#todo-list-form [type="submit"]');
+  await page.getByRole('heading', { name: '阅读计划', exact: true }).waitFor();
+  await page.getByRole('button', { name: '管理列表 阅读计划', exact: true }).click();
+  await page.click('#todo-delete-list');
+  await page.locator('#confirm-dialog[open]').waitFor();
+  await page.click('#confirm-button');
+  await page.locator('#todo-list-dialog').waitFor({ state: 'hidden' });
+  await page.click('[data-todo-view="daily"]');
+  await page.getByRole('button', { name: '编辑 学习任务', exact: true }).waitFor();
+  await page.reload();
+  await page.waitForSelector('#shortcuts .shortcut');
+  await page.click('[data-action="todos"]');
+  await page.getByRole('button', { name: '编辑 学习任务', exact: true }).waitFor();
+  const original = await page.locator('#todo-dialog').boundingBox();
+  await page.click('#todo-expand');
+  const enlarged = await page.locator('#todo-dialog').boundingBox();
+  assert.ok(enlarged.width > original.width);
+  await page.keyboard.press('Escape');
+  await page.locator('#todo-dialog').waitFor({ state: 'hidden' });
+  await other.evaluate(async () => chrome.runtime.sendMessage({ type: 'mutate', operation: { type: 'set-pinned', collection: 'widgets', id: 'widget-todo', pinned: true } }));
+  await page.locator('#dock [data-id="widget-todo"]').click();
+  await page.locator('#todo-dialog[open]').waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: path.join(root, 'test-results/todos-mobile.png') });
+  assert.equal(await page.locator('#todo-dialog').evaluate(node => node.scrollWidth <= node.clientWidth + 1), true, '窄屏弹窗不应横向溢出');
+  await add('手机待办');
+  await page.click('#todo-close');
+  await page.locator('#todo-dialog').waitFor({ state: 'hidden' });
+  const migrated = await other.evaluate(async () => {
+    const legacy = (await chrome.storage.local.get('document')).document;
+    delete legacy.todoLists;
+    legacy.todos = [{ id: 'legacy-todo', text: '旧版待办保留', done: false, updatedAt: 1, deleted: false }];
+    return chrome.runtime.sendMessage({ type: 'mutate', operation: { type: 'import', document: legacy } });
+  });
+  assert.equal(migrated.ok, true);
+  await page.locator('[data-action="todos"]').click();
+  await page.getByRole('heading', { name: '日常计划', exact: true }).waitFor();
+  await page.getByRole('button', { name: '编辑 旧版待办保留', exact: true }).waitFor();
+  assert.deepEqual(errors, []);
+  console.log('通过：参考图双栏、添加日期、今天/计划/跨列表搜索、编辑归属、完成显隐与清理、列表增改删、刷新持久化、跨标签页更新、放大/关闭、Dock 和窄屏布局');
+} finally { await context.close(); }

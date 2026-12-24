@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol>
+<symbol id="briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></symbol>
+<symbol id="tools" viewBox="0 0 24 24"><path d="M5 3v6m4-6v6M3 3v4a4 4 0 0 0 8 0V3M7 11v10M18 3c-3 3-4 8-2 10h3V3h-1zM19 13v8"/></symbol>
+<symbol id="sparkles" viewBox="0 0 24 24"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7zM21 3v4M19 5h4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 5C9 2 4 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-2-1-7-2-10 1zM12 5v16M5 7h3M5 10h3M16 7h3M16 10h3"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M20 16h-7l-5 4v-4H4V4h16zM8 8h8M8 12h5"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="16" rx="3"/><path d="m8 9-3 3 3 3m8-6 3 3-3 3M14 8l-4 8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="m9 3-.7 3.1-2.5 1.5-3.1-.6-1.5 3 2.3 2v3l-2.3 2 1.5 3 3.1-.6 2.5 1.5L9 24h4l.7-3.1 2.5-1.5 3.1.6 1.5-3-2.3-2v-3l2.3-2-1.5-3-3.1.6-2.5-1.5L13 3z" transform="translate(1 -1) scale(.9)"/><circle cx="12" cy="11.5" r="3"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19H6a5 5 0 1 1 1-10 6 6 0 0 1 12-1 5.5 5.5 0 0 1-1 11h-1M12 11v10m-3-7 3-3 3 3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+<symbol id="todo" viewBox="0 0 24 24"><rect x="3" y="2" width="14" height="17" rx="3"/><path d="M7 6h6M7 10h3M7 14h2"/><circle cx="17" cy="17" r="5"/><path d="m14.5 17 1.5 1.5 3-3"/></symbol>
+<symbol id="pilot" viewBox="0 0 48 48"><path d="m18 7-7 27 11-4 5-21-9-2z" fill="none" stroke="#6586ff" stroke-width="4"/><path d="M10 25C-1 31 7 40 24 37s23-15 15-18" fill="none" stroke="#6586ff" stroke-width="4"/></symbol>
+<symbol id="orbit" viewBox="0 0 48 48"><path d="M35 11a17 17 0 1 0 6 13" fill="none" stroke="#08c4aa" stroke-width="3"/><circle cx="35" cy="9" r="3" fill="#08c4aa"/></symbol>
+<symbol id="hex" viewBox="0 0 48 48"><path d="m24 3 19 11v21L24 46 5 35V14z" fill="none" stroke="#4a92f1" stroke-width="2"/><path d="m24 8 14 9v15l-14 9-14-9V17z" fill="none" stroke="#4a92f1" stroke-width="2"/><path d="m20 19 6-4v18" fill="none" stroke="#2677da" stroke-width="6"/></symbol>
+<symbol id="metaso" viewBox="0 0 48 48"><path d="m6 34 10-20 10 20m-6-20 13 20M36 15h1m-1 8v12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="ima" viewBox="0 0 48 48"><path d="M9 25c-4 23 28 12 28-1 0-13-16-12-16 3" fill="none" stroke="#1b2425" stroke-width="5"/><circle cx="9" cy="13" r="3" fill="#fd923d"/><circle cx="22" cy="15" r="3" fill="#fd923d"/></symbol>
+<symbol id="bolt" viewBox="0 0 48 48"><path d="M26 4 9 29h13l-1 15 18-25H26z" fill="white"/></symbol>
+<symbol id="docs" viewBox="0 0 48 48"><path d="M19 3h11l-3 12h17l-9 10H24l-5 21H8l5-21H3l-1-10h14z" fill="white"/></symbol>
+<symbol id="miner" viewBox="0 0 48 48"><path d="M10 18c-6 20 5 29 16 24s15-18 13-25c-1-3-4-3-7-1l-10 7v-11c-5-2-8 1-8 5v15" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="8" r="3" fill="#141414"/></symbol>
+<symbol id="chip" viewBox="0 0 48 48"><g stroke="#8878b1" fill="none" stroke-width="2"><rect x="9" y="9" width="30" height="30" rx="2" transform="rotate(-18 24 24)"/><rect x="14" y="14" width="20" height="20" rx="2" transform="rotate(-18 24 24)"/><path d="m17 2 2 6m6-8 2 6m6-5 2 5M3 18l6-2m-6 10 6-2m-3 10 6-2m7 10 2 6m6-9 2 6m6-9 2 6m3-24 6-2m-3 10 6-2m-3 10 6-2M18 29l12-11m-4-1 4 1-1 5"/></g></symbol>
+<symbol id="cat" viewBox="0 0 48 48"><path d="m8 25 4-17 12 10 15-4-6 19" fill="none" stroke="#7ba78d" stroke-width="2"/></symbol>
+<symbol id="auto" viewBox="0 0 48 48"><path d="M23 11C5 5 4 39 19 39c10 0 17-28 21-28-3 12-10 25-12 29h14" fill="none" stroke="#fff5b3" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="mermaid" viewBox="0 0 48 48"><path d="M23 42h6V27c1-9 10-9 13-21-12-1-14 6-16 13C21 8 12 6 5 6c2 13 14 17 18 21z" fill="white"/></symbol>
+<symbol id="fn" viewBox="0 0 48 48"><path d="M10 6 6 15v6c0 4 4 6 8 6h21v9M9 39V27m13 0v11m0-11v-7h13c9 0 10-10 5-16M5 10l5 4" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="circuit" viewBox="0 0 48 48"><g stroke="#caf38e" fill="none" stroke-width="2"><path d="m12 6 6 10 9-5 9 9-8 6 7 13-11 3-5-13-13 5-4-13 13-4z"/><path d="m12 23 7-2 5 8 11-5M24 5l-3 9m18 9 8 3M5 39l11-6"/></g><g fill="#edbaef"><circle cx="12" cy="6" r="3"/><circle cx="24" cy="5" r="3"/><circle cx="35" cy="24" r="3"/><circle cx="24" cy="29" r="3"/></g></symbol>
+<symbol id="pen" viewBox="0 0 48 48"><path d="m33 4 11 11-28 28L4 44l1-12z" fill="#7564df"/><path d="m13 8 22 27" stroke="#a593f0" stroke-width="8" stroke-linecap="round"/><circle cx="34" cy="12" r="2" fill="white"/></symbol>
+<symbol id="gmail" viewBox="0 0 48 48"><path d="M8 37V13l16 13 16-13v24" fill="none" stroke="#f15c59" stroke-width="5"/><path d="M8 13v24m32-24v24" stroke="#8394a0" stroke-width="5"/></symbol>
+<symbol id="youtube" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="27" rx="8" fill="white"/><path d="m20 17 12 8-12 7z" fill="#ff0033"/></symbol>
+<symbol id="orange" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#ffbd57" stroke="#484d4f" stroke-width="2"/><path d="m13 12 23 25" stroke="#484d4f" stroke-width="2"/></symbol>
+<symbol id="read" viewBox="0 0 48 48"><path d="M6 7h31v33H6z" fill="white"/><circle cx="36" cy="34" r="8" fill="#75bdf6"/><path d="m33 33 2 2 4-4" stroke="white" stroke-width="2" fill="none"/></symbol>
+<symbol id="doubao" viewBox="0 0 48 48"><g stroke="white" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M34 14a14 14 0 1 0 3 13M31 17a10 10 0 1 0 0 15M27 16c-10-5-20 12-7 15 8 2 13-7 8-12s-12 0-8 6 9 2 8-2M33 8l6 7-2 8"/></g></symbol>
+<symbol id="deepseek" viewBox="0 0 48 48"><path d="M5 25c-1-12 14-18 24-7 4-2 4-6 3-10 6 3 6 10 4 15 7 0 7-3 9-5 1 7-1 11-8 12-3 17-28 15-32-5z" fill="#6572ff"/><path d="M12 25c6 9 13 10 17 9" stroke="white" stroke-width="2" fill="none"/><circle cx="15" cy="23" r="2" fill="white"/></symbol>
+<symbol id="openai" viewBox="0 0 48 48"><g fill="none" stroke="#222" stroke-width="2.7" stroke-linejoin="round"><path d="m24 7 10 6v13l-10 6-10-6V13z"/><path d="m14 13 11-6 11 1 8 13-6 10H25l-7-10 6-10M38 31l-1 9-15 4-10-8V24l10-6 11 6v12l-11 6M12 36l-9-9 4-15 10-5"/></g></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-4 4 7-3 12 5c5-8 16-1 9 7z"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="5" cy="18" rx="4" ry="3"/><ellipse cx="17" cy="15" rx="4" ry="3"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v15H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><path d="m9 7 8 5-8 5z"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v13H2zM2 11h20"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="rocket" viewBox="0 0 24 24"><path d="M9 16 7 11c4-7 8-9 15-9 0 7-2 11-9 15zM7 11H3l-2 7 7-1m5 0v4l-7 2 1-6"/><circle cx="16" cy="8" r="2"/></symbol>
+</svg>

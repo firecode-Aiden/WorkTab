@@ -1,0 +1,21 @@
+# Node.js 依赖与日志
+node_modules/
+npm-debug.log*
+
+# 浏览器测试结果、截图和临时配置
+/test-results/
+/playwright-report/
+
+# 扩展安装包与 Chrome 打包私钥
+/WorkTab.zip
+/WorkTab.staged.zip
+/WorkTab-*.zip
+/*.crx
+/*.pem
+/extension/*.pem
+
+# Python 工具缓存和系统生成文件
+__pycache__/
+.DS_Store
+Thumbs.db
+Desktop.ini

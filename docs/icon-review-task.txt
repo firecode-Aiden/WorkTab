@@ -1,0 +1,11 @@
+请只读审查 D:/CodeSpace/WorkTab 中新的统一工作区功能，不修改源码。
+
+文件：extension/workspace-data.js、model.js、ui.js、app.js、dock-drag.js、newtab.html、styles.css；测试 tests/workspace-browser.mjs 和 tests/cloud-browser.mjs。
+
+用户要求上方固定日历、待办、股票、快捷管理都是内置组件，地位和网站一样，可任意摆放。实现去掉 dashboard，四组件与所有网站（包含原工具、AI区）在统一网格混排，可拖前后、左侧分类、Dock；组件编辑改分类/固定/移除，可从添加组件恢复。日历Dock打开预览，其他组件打开原功能。组件DOM缓存隐藏区保留唯一ID，避免隐去后渲染函数找不到节点。
+
+新 widgets 集合可选，旧文档缺失时补四默认组件，时间0与稳定ID。COLLECTIONS包括widgets，所以同步删除恢复。move-item 在最新文档上只改order/category，通常中间值排序，精度耗尽时才重排。set-pinned兼容默认shortcuts和widgets。数据version仍1，交付版本1.3.0；README会要求全部同步设备升级，旧版会丢字段。后台串行存储沿用。
+
+35项单元测试已通过，统一工作区、原页面、Dock真实浏览器测试通过。新增云测试正在验证布局混排、分类和组件删除恢复。请重点检查旧数据迁移、排序/分类、复用DOM日历预览、拖放取消与同步数据是否正确，指出重要问题，没问题就确认。中文报告。
+
+最终修复：审查发现新网站排序仅统计 shortcuts，忽略末尾组件。已新增真实 Chromium 回归「日历恢复到末尾后新增网站必须排在日历后面」，修复前断言 false!==true，修复后通过。app.js 新增网站现在与组件一致，使用 orderedItems(state.document) 计算末尾 order。云测试已完整通过，包括混排排序、分类、组件删除和恢复。已清理旧 dashboard/工具/AI 固定区 CSS。请复核该修复即可。

@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>WorkTab · 新标签页</title>
+    <link rel="icon" href="assets/icon48.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="todo.css" />
+    <link rel="stylesheet" href="wallpaper.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <div class="wallpaper" id="wallpaper" aria-hidden="true"></div>
+    <div class="wallpaper-shade" aria-hidden="true"></div>
+    <aside class="sidebar" aria-label="分类导航">
+      <a class="avatar" href="#" aria-label="WorkTab 主页"><span>W</span></a>
+      <a class="favorites-link" href="favorites.html" aria-label="我的收藏" title="我的收藏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg>
+      </a>
+      <span class="sidebar-divider"></span>
+      <nav id="categories"></nav>
+      <button
+        class="sidebar-add"
+        data-action="add-category"
+        aria-label="新增分类"
+        title="新增分类"
+      ></button>
+    </aside>
+    <button
+      class="settings-trigger"
+      data-action="settings"
+      aria-label="打开设置"
+      title="设置"
+    ></button>
+    <button
+      class="sync-indicator"
+      id="sync-indicator"
+      data-action="sync-settings"
+      title="配置 WebDAV 云同步"
+    ></button>
+    <main class="workspace">
+      <form class="search" id="search-form" role="search">
+        <label class="sr-only" for="search-engine">搜索引擎</label>
+        <select id="search-engine" title="切换搜索引擎">
+          <option value="baidu">百度</option>
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+        </select>
+        <span class="search-divider"></span>
+        <label class="sr-only" for="search-input">搜索或输入网址</label>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="输入搜索内容，或粘贴网址"
+          autocomplete="off"
+          autofocus
+          maxlength="2048"
+        />
+        <button type="submit" aria-label="搜索" class="search-submit"></button>
+      </form>
+      <div id="widget-storage" hidden>
+        <div class="widget weather-widget" data-widget-type="weather">
+          <div class="card weather-card" id="weather-card" aria-label="天气"></div>
+          <span class="widget-caption">天气</span>
+        </div>
+        <div class="widget calendar-widget" data-widget-type="calendar">
+          <div class="card calendar-card">
+            <div class="today">
+              <strong id="today-number"></strong
+              ><span id="today-weekday"></span>
+              <p id="today-date"></p>
+              <div class="today-count">
+                <b id="today-count">0</b><small>待办事项 <span>·</span></small>
+              </div>
+            </div>
+            <div class="calendar">
+              <div class="calendar-header">
+                <button data-action="previous-month" aria-label="上个月">
+                  ‹</button
+                ><span id="calendar-title"></span
+                ><button data-action="next-month" aria-label="下个月">›</button>
+              </div>
+              <div class="calendar-week">
+                <span>一</span><span>二</span><span>三</span><span>四</span
+                ><span>五</span><span>六</span><span>日</span>
+              </div>
+              <div id="calendar-days" class="calendar-days"></div>
+            </div>
+          </div>
+          <span class="widget-caption">日历</span>
+        </div>
+        <div class="widget todo-widget" data-widget-type="todo">
+          <button
+            class="card todo-card"
+            data-action="todos"
+            aria-label="管理待办事项"
+          >
+            <span class="todo-ribbon">To do +</span
+            ><span class="todo-illustration" id="todo-illustration"></span
+            ><strong id="todo-title">Todo</strong
+            ><span id="todo-preview">给今天一个小目标</span></button
+          ><span class="widget-caption">待办</span>
+        </div>
+        <div class="widget stock-widget" data-widget-type="stock">
+          <a
+            class="card stock-card"
+            id="stock-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><div class="stock-top">
+              <b id="stock-name">创业板 ETF</b><span>行情 ↗</span>
+            </div>
+            <small id="stock-code"></small
+            ><svg viewBox="0 0 140 55" aria-hidden="true">
+              <path
+                d="M2 20L9 26 16 22 22 35 29 31 35 42 42 36 49 40 55 23 62 28 69 19 76 25 83 15 90 21 98 9 105 12 112 5 122 11 129 5 138 7"
+              /></svg
+            ><strong>查看行情</strong
+            ><span class="stock-note">点击打开行情网站</span></a
+          ><span class="widget-caption">股票</span>
+        </div>
+        <div class="widget manage-widget" data-widget-type="manage">
+          <button class="bookmarks-card" data-action="manage-shortcuts">
+            <span class="bookmark-icon">★</span
+            ><span
+              ><strong>快捷管理</strong
+              ><small>整理我的网站 <b>»</b></small></span
+            ><span class="bookmark-orbit" aria-hidden="true"></span>
+          </button>
+          <span class="widget-caption">快捷管理</span>
+        </div>
+      </div>
+      <section class="links-section" aria-label="网站快捷方式">
+        <div class="section-heading">
+          <span id="section-title">我的工作空间</span>
+          <div class="workspace-actions">
+            <button id="manage-category" data-action="manage-category" hidden>管理分类</button>
+            <button data-action="add-folder">新建分组</button>
+            <button data-action="add-widgets">添加组件</button
+            ><button
+              id="edit-mode"
+              data-action="edit-mode"
+              title="整理快捷方式"
+            >
+              整理 <span>↗</span>
+            </button>
+          </div>
+        </div>
+        <div id="shortcuts" class="shortcut-grid"></div>
+      </section>
+    </main>
+    <footer>
+      <span class="footer-brand"
+        >WORKTAB <span>／</span> 让每次出发，都井然有序</span
+      >
+      <div class="dock" id="dock" aria-label="常用网站"></div>
+      <button class="background-credit" data-action="wallpapers" title="更换壁纸">
+        更换壁纸 <span>↗</span>
+      </button>
+    </footer>
+    <dialog id="wallpaper-dialog" class="dialog wallpaper-dialog" aria-labelledby="wallpaper-title">
+      <div class="dialog-heading">
+        <h2 id="wallpaper-title">换一幅风景</h2>
+        <button type="button" class="close-button" data-action="close" aria-label="关闭壁纸面板">×</button>
+      </div>
+      <p class="wallpaper-heading-note">给每次出发，添一点新鲜感。选择喜欢的图片，即刻换上。</p>
+      <div class="wallpaper-toolbar">
+        <div class="wallpaper-source-buttons" role="group" aria-label="壁纸图源">
+          <button type="button" data-wallpaper-source="bing" aria-pressed="true">必应每日</button>
+          <button type="button" data-wallpaper-source="unsplash" aria-pressed="false">精选风景</button>
+        </div>
+        <button type="button" class="button" id="wallpaper-refresh">刷新列表</button>
+        <button type="button" class="button primary" id="wallpaper-random" disabled>随机换一张</button>
+      </div>
+      <p id="wallpaper-status" class="wallpaper-status" role="status" aria-live="polite"></p>
+      <div id="wallpaper-grid" class="wallpaper-grid" aria-label="在线壁纸"></div>
+      <a id="wallpaper-current-source" class="wallpaper-current-source" target="_blank" rel="noopener noreferrer" hidden></a>
+    </dialog>
+    <dialog id="widget-dialog" class="dialog compact-dialog">
+      <form id="widget-form">
+        <div class="dialog-heading">
+          <h2 id="widget-dialog-title">编辑组件</h2>
+          <button
+            type="button"
+            class="close-button"
+            data-action="close"
+            aria-label="关闭"
+          >
+            ×
+          </button>
+        </div>
+        <input type="hidden" name="id" />
+        <div id="weather-settings" hidden>
+          <label for="weather-query">天气地点</label>
+          <div class="weather-search-row">
+            <input id="weather-query" type="text" maxlength="100" placeholder="搜索城市，如 香港 / Hong Kong" autocomplete="off" />
+            <button type="button" id="weather-search" class="button">搜索</button>
+          </div>
+          <p id="weather-search-status" class="muted" role="status"></p>
+          <div id="weather-results" aria-label="城市搜索结果"></div>
+          <p id="weather-selected" class="muted"></p>
+        </div>
+        <label>所属分类<select name="categoryId"></select></label>
+        <label class="check-row"
+          ><input type="checkbox" name="pinned" />固定到下方常用栏</label
+        >
+        <p class="muted">
+          使用卡片上的移动手柄调整位置，或拖到左侧分类。移除后可从「添加组件」恢复。
+        </p>
+        <p class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" id="remove-widget" class="button danger">
+            移除组件</button
+          ><button type="submit" class="button primary">保存组件</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="widget-catalog-dialog" class="dialog compact-dialog">
+      <div class="dialog-heading">
+        <h2>添加组件</h2>
+        <button class="close-button" data-action="close" aria-label="关闭">
+          ×
+        </button>
+      </div>
+      <p class="muted">内置组件可与网站混排，每种组件最多添加一个。</p>
+      <div id="widget-catalog"></div>
+    </dialog>
+    <dialog id="widget-preview-dialog" class="dialog widget-preview-dialog">
+      <div class="dialog-heading">
+        <h2>日历</h2>
+        <button class="close-button" data-action="close" aria-label="关闭">
+          ×
+        </button>
+      </div>
+      <div id="widget-preview-body"></div>
+    </dialog>
+    <dialog id="folder-view-dialog" class="dialog folder-view-dialog" aria-labelledby="folder-view-title">
+      <div class="dialog-heading">
+        <div><h2 id="folder-view-title">分组</h2><p id="folder-view-count" class="muted"></p></div>
+        <div class="folder-view-actions">
+          <button id="folder-view-edit" class="button" data-action="edit-folder">管理分组</button>
+          <button class="close-button" data-action="close" aria-label="关闭">×</button>
+        </div>
+      </div>
+      <div id="folder-content" class="folder-content"></div>
+      <div class="folder-bottom">
+        <button id="folder-add-shortcut" class="button" data-action="add-shortcut">添加网站</button>
+        <div id="folder-exit-zone">拖到这里移出分组</div>
+        <div id="folder-pin-zone">拖到这里加入 Dock</div>
+      </div>
+    </dialog>
+    <dialog id="folder-edit-dialog" class="dialog folder-edit-dialog" aria-labelledby="folder-editor-title">
+      <form id="folder-form">
+        <div class="dialog-heading">
+          <h2 id="folder-editor-title">新建分组</h2>
+          <button type="button" class="close-button" data-action="close" aria-label="关闭">×</button>
+        </div>
+        <input type="hidden" name="id" />
+        <label>分组名称<input name="name" required maxlength="40" placeholder="例如：AI 对话" /></label>
+        <label>所属分类<select name="categoryId"></select></label>
+        <label class="check-row"><input type="checkbox" name="pinned" />固定到下方常用栏</label>
+        <label>选择网站<input id="folder-search" type="search" placeholder="搜索网站名称" /></label>
+        <p class="muted">勾选加入，取消勾选移出；选择其他分组的网站会将它移到本组。</p>
+        <div id="folder-members" class="folder-members"></div>
+        <p class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" id="dissolve-folder" class="button danger">解散分组</button>
+          <button type="submit" class="button primary">保存分组</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="shortcut-dialog" class="dialog compact-dialog">
+      <form id="shortcut-form">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">YOUR SHORTCUT</span>
+            <h2 id="shortcut-dialog-title">添加快捷方式</h2>
+          </div>
+          <button
+            type="button"
+            class="close-button"
+            data-action="close"
+            aria-label="关闭"
+          >
+            ×
+          </button>
+        </div>
+        <input type="hidden" name="id" /><input
+          type="hidden"
+          name="icon"
+        /><input type="hidden" name="order" />
+        <label
+          >网站名称<input
+            name="name"
+            required
+            maxlength="60"
+            placeholder="例如：腾讯文档"
+        /></label>
+        <label
+          >网站地址<input
+            name="url"
+            type="url"
+            required
+            maxlength="2048"
+            placeholder="https://example.com"
+        /></label>
+        <div class="form-row">
+          <fieldset class="shortcut-category-field">
+            <legend>所属分类（可多选）</legend>
+            <div id="shortcut-category" class="category-checkboxes"></div>
+          </fieldset><label class="color-field"
+            >图标颜色<input name="color" type="color" value="#4d74f5"
+          /></label>
+        </div>
+        <label class="check-row"><input type="checkbox" name="iconTransparent" />透明背景</label>
+        <label>所属分组<select name="folderId" id="shortcut-folder"></select></label>
+        <fieldset class="icon-picker" id="icon-picker">
+          <legend>快捷方式图标</legend>
+          <div class="icon-preview-row">
+            <div id="icon-preview"></div>
+            <div>
+              <strong>图标预览</strong>
+              <p id="icon-picker-status" aria-live="polite">
+                根据名称和颜色自动生成
+              </p>
+            </div>
+          </div>
+          <button type="button" id="crop-shortcut-icon" class="button" hidden>裁剪图片</button>
+          <div class="icon-mode-options" role="group" aria-label="图标来源">
+            <label
+              ><input
+                type="radio"
+                name="iconType"
+                value="system"
+              />系统图标</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="iconType"
+                value="upload"
+              />上传图片</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="iconType"
+                value="website"
+              />网站获取</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="iconType"
+                value="text"
+                checked
+              />文字生成</label
+            >
+          </div>
+          <div id="icon-panel-system" hidden>
+            <div
+              id="system-icon-grid"
+              class="system-icon-grid"
+              aria-label="系统图标列表"
+            ></div>
+          </div>
+          <div id="icon-panel-upload" hidden>
+            <label class="icon-upload-label"
+              >选择图标图片<input
+                id="shortcut-icon-upload"
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon,image/svg+xml,.ico,.svg"
+            /></label>
+            <p class="muted">
+              支持 PNG、JPG、WebP、GIF、ICO、SVG，上传后可裁剪并保留透明背景。
+            </p>
+          </div>
+          <div id="icon-panel-website" hidden>
+            <button type="button" id="fetch-shortcut-icon" class="button">
+              从网站获取图标</button
+            ><button type="button" id="grant-icon-host" class="button" hidden>
+              允许访问图标服务器并重试
+            </button>
+            <p class="muted">
+              使用上方网站地址，读取网站声明的图标或 favicon。
+            </p>
+          </div>
+          <div id="icon-panel-text">
+            <p class="muted">
+              取名称前两个字符，修改名称和图标颜色即可实时生成。
+            </p>
+          </div>
+        </fieldset>
+        <label class="checkbox-line"
+          ><input type="checkbox" name="pinned" />固定到下方常用栏</label
+        >
+        <p class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" class="button danger" id="delete-shortcut">
+            删除</button
+          ><button type="submit" class="button primary">保存快捷方式</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="category-dialog" class="dialog compact-dialog">
+      <form id="category-form">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">A LITTLE MORE ORGANIZED</span>
+            <h2 id="category-dialog-title">新增分类</h2>
+          </div>
+          <button
+            type="button"
+            class="close-button"
+            data-action="close"
+            aria-label="关闭"
+          >
+            ×
+          </button>
+        </div>
+        <input type="hidden" name="id" />
+        <label
+          >分类名称<input
+            name="name"
+            required
+            maxlength="40"
+            placeholder="例如：灵感收藏"
+        /></label>
+        <p class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" id="delete-category" class="button danger" hidden>删除分类</button>
+          <button type="submit" class="button primary">创建分类</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="todo-dialog" class="todo-dialog" aria-labelledby="todo-view-title">
+      <div class="todo-workspace">
+        <aside class="todo-sidebar" aria-label="待办导航">
+          <div class="todo-window-controls">
+            <button id="todo-close" class="todo-window-close" type="button" aria-label="关闭待办">×</button>
+            <button id="todo-expand" class="todo-window-expand" type="button" aria-label="放大待办窗口" aria-pressed="false">↗</button>
+          </div>
+          <label class="todo-search-box"><span id="todo-search-icon" aria-hidden="true"></span><span class="sr-only">搜索待办</span><input id="todo-search" type="search" placeholder="搜索" autocomplete="off"></label>
+          <div class="todo-smart-views">
+            <button type="button" class="todo-summary-tile" data-todo-view="today"><span class="todo-tile-copy"><b id="todo-count-today">0</b><span>今天</span></span><span class="todo-tile-icon blue" data-todo-symbol="today" aria-hidden="true"></span></button>
+            <button type="button" class="todo-summary-tile" data-todo-view="planned"><span class="todo-tile-copy"><b id="todo-count-planned">0</b><span>计划</span></span><span class="todo-tile-icon green" data-todo-symbol="planned" aria-hidden="true"></span></button>
+          </div>
+          <p class="todo-my-lists">我的列表</p>
+          <nav id="todo-lists" aria-label="我的待办列表"></nav>
+          <button type="button" id="todo-add-list" class="todo-add-list" aria-label="新增待办列表" title="新增列表">+</button>
+        </aside>
+        <section class="todo-main" aria-label="待办事项">
+          <header class="todo-main-header"><h2 id="todo-view-title">日常计划</h2><div class="todo-completed-toolbar"><span id="todo-completed-count">0 已完成</span><span class="todo-separator" aria-hidden="true">·</span><button type="button" id="todo-clear-completed">清理</button><button type="button" id="todo-toggle-completed" aria-pressed="false">显示</button></div></header>
+          <div id="todo-list" class="todo-task-list"></div>
+          <div class="todo-composer-area"><p id="todo-error" class="form-error" role="alert"></p><form id="todo-form" class="todo-composer"><button type="submit" id="todo-submit" aria-label="添加待办" title="添加待办"><span id="todo-add-icon" aria-hidden="true"></span></button><label class="sr-only" for="todo-input">新增待办</label><input id="todo-input" name="text" required maxlength="200" placeholder="添加待办" autocomplete="off"><label class="sr-only" for="todo-due">待办日期（可选）</label><input id="todo-due" name="dueDate" type="date" aria-label="待办日期（可选）" title="待办日期（可选）"></form></div>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="todo-list-dialog" class="dialog compact-dialog" aria-labelledby="todo-list-dialog-title">
+      <div class="dialog-heading"><h2 id="todo-list-dialog-title">新增列表</h2><button type="button" class="close-button" data-action="close" aria-label="关闭列表编辑">×</button></div>
+      <form id="todo-list-form"><input type="hidden" name="id"><label>列表名称<input name="name" required maxlength="40" autocomplete="off"></label><p class="form-error" role="alert"></p><div class="dialog-actions"><button type="button" id="todo-delete-list" class="button danger" hidden>删除列表</button><button type="submit" class="button primary">保存列表</button></div></form>
+    </dialog>
+    <dialog id="todo-edit-dialog" class="dialog compact-dialog" aria-labelledby="todo-edit-title">
+      <div class="dialog-heading"><h2 id="todo-edit-title">编辑待办</h2><button type="button" class="close-button" data-action="close" aria-label="关闭待办编辑">×</button></div>
+      <form id="todo-edit-form"><input type="hidden" name="id"><label>待办内容<input name="text" required maxlength="200" autocomplete="off"></label><label>所属列表<select name="listId"></select></label><label>日期（可选）<input type="date" name="dueDate"></label><p class="form-error" role="alert"></p><div class="dialog-actions"><button type="submit" class="button primary">保存待办</button></div></form>
+    </dialog>
+    <dialog id="settings-dialog" class="dialog settings-dialog">
+      <div class="dialog-heading">
+        <div>
+          <span class="eyebrow">MAKE IT YOURS</span>
+          <h2>你的 WorkTab</h2>
+        </div>
+        <button class="close-button" data-action="close" aria-label="关闭">
+          ×
+        </button>
+      </div>
+      <div class="settings-tabs" role="tablist" aria-label="设置选项">
+        <button
+          id="tab-appearance"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-appearance"
+          data-tab="appearance"
+        >
+          外观与偏好</button
+        ><button
+          id="tab-sync"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-sync"
+          data-tab="sync"
+        >
+          WebDAV 云同步</button
+        ><button
+          id="tab-translation"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-translation"
+          data-tab="translation"
+        >
+          网页工具</button
+        ><button
+          id="tab-data"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-data"
+          data-tab="data"
+        >
+          数据管理
+        </button>
+      </div>
+      <section
+        id="panel-appearance"
+        role="tabpanel"
+        aria-labelledby="tab-appearance"
+      >
+        <form id="appearance-form">
+          <h3>一眼喜欢的风景</h3>
+          <button type="button" class="button online-wallpaper-entry" data-action="wallpapers">浏览在线壁纸 ↗</button>
+          <div class="wallpaper-options">
+            <label class="wallpaper-option coast"
+              ><input type="radio" name="background" value="coast" /><span
+                >海岸漫游</span
+              ></label
+            ><label class="wallpaper-option dusk"
+              ><input type="radio" name="background" value="dusk" /><span
+                >日落时分</span
+              ></label
+            ><label class="wallpaper-option custom"
+              ><input type="radio" name="background" value="custom" /><span
+                >我的背景</span
+              ></label
+            >
+          </div>
+          <label class="upload-label"
+            >上传背景图片
+            <input
+              id="background-upload"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+          /></label>
+          <p id="background-message" class="muted">
+            支持 JPG、PNG、WebP，自动压缩后保存与同步。
+          </p>
+          <label class="range-label"
+            >背景遮罩 <output id="overlay-output">22%</output
+            ><input
+              id="overlay-input"
+              name="overlay"
+              type="range"
+              min="0"
+              max="65"
+          /></label>
+          <div class="form-row">
+            <label
+              >默认搜索引擎<select name="engine">
+                <option value="baidu">百度</option>
+                <option value="google">Google</option>
+                <option value="bing">Bing</option>
+              </select></label
+            ><label class="checkbox-line"
+              ><input
+                name="openInNewTab"
+                type="checkbox"
+              />新标签页打开网站</label
+            >
+          </div>
+          <h3>行情入口</h3>
+          <div class="form-row">
+            <label>名称<input name="stockName" required maxlength="40" /></label
+            ><label>代码<input name="stockCode" maxlength="30" /></label>
+          </div>
+          <label
+            >行情网址<input
+              name="stockUrl"
+              type="url"
+              required
+              maxlength="2048"
+          /></label>
+          <p class="form-error" role="alert"></p>
+          <div class="dialog-actions">
+            <button class="button primary" type="submit">保存设置</button>
+          </div>
+        </form>
+      </section>
+      <section
+        id="panel-sync"
+        role="tabpanel"
+        aria-labelledby="tab-sync"
+        hidden
+      >
+        <div class="sync-intro">
+          <span id="cloud-icon"></span>
+          <div>
+            <h3>在不同设备，回到同一个工作台</h3>
+            <p>通过你自己的 WebDAV 同步快捷方式、收藏夹、分类、待办和背景。</p>
+          </div>
+        </div>
+        <form id="webdav-form">
+          <label
+            >WebDAV 目录地址<input
+              name="url"
+              type="url"
+              maxlength="2048"
+              placeholder="https://dav.jianguoyun.com/dav/WorkTab/"
+            /><small>请先在云盘创建此目录。使用完整目录地址。</small></label
+          >
+          <div class="form-row">
+            <label
+              >用户名<input
+                name="username"
+                maxlength="300"
+                autocomplete="off"
+                placeholder="账号或邮箱" /></label
+            ><label
+              >密码 / 应用专用密码<input
+                name="password"
+                type="password"
+                maxlength="1000"
+                autocomplete="off"
+                placeholder="WebDAV 密码"
+            /></label>
+          </div>
+          <label class="checkbox-line"
+            ><input name="enabled" type="checkbox" />启用自动同步<small
+              >打开页面、本地修改后，以及每分钟同步</small
+            ></label
+          >
+          <p class="form-error" role="alert"></p>
+          <div class="dialog-actions">
+            <button class="button primary" type="submit">保存连接配置</button>
+          </div>
+        </form>
+        <div class="sync-status-box">
+          <div>
+            <span id="sync-status-dot" class="status-dot"></span
+            ><strong id="sync-status-title">尚未配置</strong>
+          </div>
+          <p id="sync-status-detail" role="status" aria-live="polite">配置 WebDAV 后即可开始同步。</p>
+          <p id="connection-test-result" role="status" aria-live="polite" hidden></p>
+          <button class="button" id="grant-download-host" data-action="grant-download-host" hidden>允许访问下载服务器并重试</button>
+          <div class="sync-buttons">
+            <button
+              class="button"
+              id="test-connection"
+              data-action="test-connection"
+            >
+              测试连接</button
+            ><button class="button" id="sync-now" data-action="sync-now">
+              立即同步
+            </button>
+          </div>
+        </div>
+        <p class="muted sync-notes">
+          账号密码仅保存在当前设备，不上传或导出。同一条目以最后修改为准，请保持设备时间准确。更换服务器后会与新目录的数据合并。
+        </p>
+      </section>
+      <section id="panel-translation" role="tabpanel" aria-labelledby="tab-translation" hidden>
+        <h3>网页悬浮工具</h3>
+        <p class="muted">在普通网页右下角显示 WorkTab 入口，可添加收藏、添加快捷方式和全文翻译。启用翻译后，只有点击「全文翻译」才会将网页文字发送到你配置的模型服务。</p>
+        <form id="translation-form" autocomplete="off">
+          <fieldset class="translation-fields" disabled>
+            <label class="checkbox-line"><input name="widgetEnabled" type="checkbox" />显示网页悬浮工具</label>
+            <label class="checkbox-line"><input name="enabled" type="checkbox" />启用网页翻译</label>
+            <label>API 地址<input name="endpoint" type="url" maxlength="2048"
+              placeholder="https://api.openai.com/v1" />
+              <small>支持 OpenAI 兼容 API 基址或完整的 Chat Completions 地址。</small>
+            </label>
+            <div class="form-row">
+              <label>模型名称<input name="model" maxlength="200" placeholder="服务端提供的模型 ID" /></label>
+              <label>目标语言<select name="language">
+                <option value="zh-CN">简体中文</option>
+                <option value="zh-TW">繁體中文</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="es">Español</option>
+              </select></label>
+            </div>
+            <label>API Key<input name="apiKey" type="password" maxlength="2048" placeholder="如服务需要鉴权，请填写" />
+              <small>仅保存在当前浏览器，不随 WebDAV 同步或导出。测试连接只会发送固定示例。</small>
+            </label>
+            <div class="dialog-actions">
+              <button id="test-translation" class="button" type="button">测试连接</button>
+              <button class="button primary" type="submit">保存网页工具设置</button>
+            </div>
+          </fieldset>
+          <p class="form-error" role="alert"></p>
+          <p class="muted translation-status" role="status"></p>
+        </form>
+      </section>
+      <section
+        id="panel-data"
+        role="tabpanel"
+        aria-labelledby="tab-data"
+        hidden
+      >
+        <h3>给工作台留一份备份</h3>
+        <p class="muted">
+          备份包含网站、分类、待办与背景，不包含 WebDAV 账号密码。
+        </p>
+        <div class="data-actions">
+          <button class="button" data-action="export">导出设置</button
+          ><label class="button import-label"
+            >导入设置<input
+              id="import-file"
+              type="file"
+              accept="application/json,.json"
+          /></label>
+        </div>
+        <p class="muted">
+          导入会替换当前页面数据；启用同步后会同步至其他设备。
+        </p>
+        <div class="reset-box">
+          <h3>重新开始</h3>
+          <p class="muted">
+            恢复默认网站与页面设置，清空待办。WebDAV 连接配置保留。
+          </p>
+          <button class="button danger" data-action="reset">
+            恢复默认设置
+          </button>
+        </div>
+        <p class="form-error" role="alert"></p>
+      </section>
+    </dialog>
+    <dialog id="confirm-dialog" class="dialog compact-dialog">
+      <div class="dialog-heading">
+        <h2 id="confirm-title">确认操作</h2>
+        <button class="close-button" data-action="close" aria-label="关闭">
+          ×
+        </button>
+      </div>
+      <p id="confirm-message" class="muted"></p>
+      <div class="dialog-actions">
+        <button class="button" data-action="close">取消</button
+        ><button class="button danger" id="confirm-button">确认</button>
+      </div>
+    </dialog>
+    <dialog id="icon-crop-dialog" class="dialog compact-dialog" aria-labelledby="icon-crop-title">
+      <div class="dialog-heading">
+        <h2 id="icon-crop-title">裁剪图标</h2>
+        <button type="button" id="icon-crop-close" class="close-button" aria-label="关闭裁剪">×</button>
+      </div>
+      <p class="muted">拖动图片调整位置，也可用方向键微调。透明区域会保留。</p>
+      <canvas id="icon-crop-canvas" width="256" height="256" tabindex="0" aria-label="图片裁剪预览，使用方向键调整位置"></canvas>
+      <div class="icon-crop-tools">
+        <button type="button" id="icon-crop-fit" class="button">完整图片</button>
+        <button type="button" id="icon-crop-fill" class="button">填满</button>
+        <button type="button" id="icon-crop-reset" class="button">重置</button>
+      </div>
+      <label for="icon-crop-zoom">缩放 <output id="icon-crop-zoom-value">100%</output></label>
+      <input id="icon-crop-zoom" type="range" min="1" max="4" step="0.01" value="1" />
+      <p id="icon-crop-error" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="icon-crop-cancel" class="button">取消</button>
+        <button type="button" id="icon-crop-apply" class="button primary">应用裁剪</button>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" popover="manual" role="status" aria-live="polite"></div>
+  </body>
+</html>

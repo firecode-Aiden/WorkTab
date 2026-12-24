@@ -1,0 +1,38 @@
+.wallpaper-dialog {
+  width: min(940px, calc(100vw - 40px));
+  max-height: min(860px, calc(100dvh - 48px));
+  padding: 28px;
+}
+.wallpaper-heading-note { color: #7c879c; font-size: 13px; margin: 8px 0 22px; }
+.wallpaper-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.wallpaper-source-buttons { display: flex; gap: 6px; padding: 4px; background: #f0f3f9; border-radius: 12px; margin-right: auto; }
+.wallpaper-source-buttons button { border: 0; background: transparent; color: #6c7890; padding: 9px 16px; border-radius: 9px; font-size: 13px; cursor: pointer; }
+.wallpaper-source-buttons button[aria-pressed="true"] { background: #fff; color: #526fde; box-shadow: 0 2px 8px #293d7410; }
+.wallpaper-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.online-wallpaper-card { min-width: 0; overflow: hidden; border: 1px solid #e6ebf4; border-radius: 16px; background: #fff; }
+.online-wallpaper-preview { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; padding: 0; border: 0; background: #e9eff5; cursor: pointer; }
+.online-wallpaper-preview img { width: 100%; height: 100%; object-fit: cover; transition: transform .2s; }
+.online-wallpaper-preview:hover img { transform: scale(1.035); }
+.online-wallpaper-preview[aria-pressed="true"] { outline: 3px solid #7492ef; outline-offset: -3px; }
+.wallpaper-selection { display: none; position: absolute; bottom: 10px; right: 10px; background: #fff; color: #526fde; border-radius: 16px; padding: 5px 9px; font-size: 11px; }
+[aria-pressed="true"] > .wallpaper-selection { display: block; }
+.preview-unavailable::before { content: '预览暂不可用 · 点击尝试应用'; color: #7c879c; font-size: 12px; }
+.online-wallpaper-info { padding: 12px 14px 14px; }
+.wallpaper-dialog .online-wallpaper-info h3 { margin: 0 0 6px; font-size: 14px; color: #3c4760; }
+.wallpaper-source-link { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #8c97aa; font-size: 11px; line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+.wallpaper-source-link:hover { color: #526fde; text-decoration: underline; }
+.wallpaper-status { min-height: 22px; margin: 0 0 16px; color: #7c879c; font-size: 12px; }
+.wallpaper-status.is-error { color: #c05b56; }
+.wallpaper-current-source { display: block; margin-top: 18px; color: #8390a5; text-decoration: none; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.wallpaper-current-source[hidden] { display: none; }
+.wallpaper-dialog button:disabled { cursor: wait; opacity: .65; }
+.wallpaper-dialog button:focus-visible, .wallpaper-dialog a:focus-visible { outline: 3px solid #91a9ee; outline-offset: 3px; }
+.online-wallpaper-entry { margin-bottom: 14px; }
+@media (max-width: 720px) {
+  .wallpaper-dialog { padding: 20px; }
+  .wallpaper-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 420px) {
+  .wallpaper-grid { grid-template-columns: 1fr; }
+  .wallpaper-source-buttons { width: 100%; }
+}

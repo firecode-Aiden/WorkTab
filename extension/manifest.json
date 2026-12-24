@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "WorkTab · 你的工作新标签页",
+  "version": "1.14.0",
+  "description": "让每一个新标签页成为清爽的工作空间。分类导航、独立收藏夹、在线壁纸、WebDAV 云同步与 AI 网页翻译。",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "alarms", "webRequest", "activeTab", "scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": { "default_title": "收藏或添加当前网页到 WorkTab", "default_popup": "popup.html" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  },
+  "minimum_chrome_version": "120"
+}

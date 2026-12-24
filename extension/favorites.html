@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>我的收藏 · WorkTab</title>
+  <link rel="icon" href="assets/icon48.png">
+  <link rel="stylesheet" href="favorites.css">
+  <script type="module" src="favorites-page.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="newtab.html"><img src="assets/icon48.png" width="32" height="32" alt=""><strong>WorkTab</strong></a>
+      <span class="topbar-location">我的收藏</span>
+      <a class="back-link" href="newtab.html">← <span>返回工作台</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><span></span> WORKTAB COLLECTION</p>
+        <h1>我的收藏<span>.</span></h1>
+        <p class="intro-note">把喜欢的文章、视频和网页收在这里，想看时再打开。</p>
+      </div>
+      <button class="button primary" id="add-favorite" type="button"><span aria-hidden="true">＋</span> 添加收藏</button>
+    </div>
+    <section class="library" aria-labelledby="library-title">
+      <h2 id="library-title" class="sr-only">收藏列表</h2>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="收藏类型">
+          <button type="button" data-type="all" aria-pressed="true">全部 <span>0</span></button>
+          <button type="button" data-type="article" aria-pressed="false">文章 <span>0</span></button>
+          <button type="button" data-type="video" aria-pressed="false">视频 <span>0</span></button>
+          <button type="button" data-type="webpage" aria-pressed="false">网页 <span>0</span></button>
+        </div>
+        <div class="find">
+          <div class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="search" type="search" aria-label="搜索收藏" placeholder="搜索标题、网址或备注" maxlength="160">
+          </div>
+          <select id="sort" aria-label="收藏排序">
+            <option value="newest">最近收藏</option>
+            <option value="oldest">最早收藏</option>
+          </select>
+        </div>
+      </div>
+      <p class="count" id="result-count" role="status">正在读取收藏…</p>
+      <div class="grid" id="favorites-grid"></div>
+      <div class="empty" id="empty" hidden>
+        <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg>
+        <h3 id="empty-title"></h3>
+        <p id="empty-detail"></p>
+        <button type="button" class="button secondary" id="empty-action"></button>
+      </div>
+    </section>
+    <footer>收藏保存在当前浏览器，配置 WebDAV 后可跨设备同步</footer>
+  </main>
+  <p class="toast" id="message" role="status"></p>
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <div class="dialog-heading"><h2 id="edit-title">添加收藏</h2><button type="button" class="icon-button close" aria-label="关闭">×</button></div>
+      <label>网址<input name="url" type="url" maxlength="2048" placeholder="https://example.com" required></label>
+      <label>标题<input name="title" maxlength="160" placeholder="留空则使用网站域名"></label>
+      <label>类型<select name="type">
+        <option value="">自动识别</option><option value="article">文章</option><option value="video">视频</option><option value="webpage">网页</option>
+      </select></label>
+      <label>备注 <small>选填</small><textarea name="note" rows="3" maxlength="300" placeholder="记下你为什么收藏它"></textarea></label>
+      <p class="dialog-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary close">取消</button><button type="submit" class="button primary">保存收藏</button></div>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form id="remove-form">
+      <div class="dialog-heading"><h2 id="remove-title">移除收藏？</h2><button type="button" class="icon-button close" aria-label="关闭">×</button></div>
+      <p id="remove-detail"></p>
+      <p class="dialog-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary close" autofocus>取消</button><button type="submit" class="button danger">移除收藏</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
